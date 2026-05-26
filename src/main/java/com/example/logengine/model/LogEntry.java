@@ -1,6 +1,6 @@
 package com.example.logengine.model;
 
-class LogEntry {
+public class LogEntry {
 
   private String level;
   private String message;
