@@ -1,12 +1,18 @@
 package com.example.logengine;
 
 import com.example.logengine.parser.LogParser;
-import com.example.logengine.model.LogEntry;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
 
 public class Main {
-  public static void main(String[] args) {
+  public static void main(String[] args) throws IOException {
     LogParser parser = new LogParser();
-    LogEntry entry = parser.parse("2024-06-01 12:00:00 INFO User logged in");
-    System.out.println(entry);
+    Path path = Path.of("data/logs.txt");
+    Stream<String> lines = Files.lines(path);
+    lines.map(parser::parse).forEach(System.out::println);
+    System.out.println("hello");
+    }
   }
-}

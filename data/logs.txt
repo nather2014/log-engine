@@ -1,0 +1,4 @@
+INFO User login
+ERROR DB failed
+WARN Cache slow
+INFO Task created
